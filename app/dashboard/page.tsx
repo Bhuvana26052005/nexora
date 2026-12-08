@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import CourseCatalog from "../../components/CourseCatalog";
 
 type Profile = {
   full_name: string | null;
@@ -67,7 +68,6 @@ export default function DashboardPage() {
       </main>
     );
   }
-
   if (!profile) {
     return (
       <main className="min-h-screen bg-black text-white flex items-center justify-center">
@@ -204,39 +204,7 @@ export default function DashboardPage() {
             Explore Learning
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-            <CourseCard
-              title="Programming"
-              description="Learn programming fundamentals and problem solving."
-            />
-
-            <CourseCard
-              title="Artificial Intelligence"
-              description="Explore AI, machine learning and intelligent systems."
-            />
-
-            <CourseCard
-              title="Data Science"
-              description="Learn data analysis, visualization and machine learning."
-            />
-
-            <CourseCard
-              title="Web Development"
-              description="Build modern websites and web applications."
-            />
-
-            <CourseCard
-              title="Game Development"
-              description="Create interactive games using modern tools."
-            />
-
-            <CourseCard
-              title="AR / VR"
-              description="Explore immersive augmented and virtual reality."
-            />
-
-          </div>
+          <CourseCatalog previewLimit={3} />
 
         </div>
 
@@ -278,35 +246,6 @@ function StatCard({
         )}
 
       </div>
-
-    </div>
-  );
-}
-
-
-/* COURSE CARD */
-
-function CourseCard({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-white/30 transition">
-
-      <h4 className="text-xl font-semibold">
-        {title}
-      </h4>
-
-      <p className="text-gray-500 text-sm mt-3 leading-relaxed">
-        {description}
-      </p>
-
-      <button className="mt-5 text-sm text-white hover:underline">
-        Start Learning →
-      </button>
 
     </div>
   );

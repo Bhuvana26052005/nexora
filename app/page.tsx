@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CourseCatalog from "../components/CourseCatalog";
 
 const stars = [
   { left: "5%", top: "12%", size: 2, delay: "0s" },
@@ -25,49 +26,6 @@ const stars = [
   { left: "45%", top: "55%", size: 1, delay: "0.4s" },
   { left: "75%", top: "60%", size: 2, delay: "1.4s" },
   { left: "88%", top: "75%", size: 1, delay: "2.4s" },
-];
-
-const courses = [
-  {
-    title: "Programming",
-    description: "Master programming fundamentals and modern languages.",
-    icon: "⌘",
-  },
-  {
-    title: "Data Structures",
-    description: "Build strong foundations in algorithms and problem solving.",
-    icon: "◇",
-  },
-  {
-    title: "Artificial Intelligence",
-    description: "Explore AI, machine learning and intelligent systems.",
-    icon: "✦",
-  },
-  {
-    title: "Web Development",
-    description: "Create modern websites and full-stack applications.",
-    icon: "◉",
-  },
-  {
-    title: "Data Science",
-    description: "Learn data analysis, visualization and machine learning.",
-    icon: "▣",
-  },
-  {
-    title: "Database Systems",
-    description: "Understand SQL, DBMS and data management.",
-    icon: "▤",
-  },
-  {
-    title: "Cloud & DevOps",
-    description: "Learn cloud platforms, deployment and DevOps.",
-    icon: "☁",
-  },
-  {
-    title: "Cybersecurity",
-    description: "Understand security, networks and ethical hacking.",
-    icon: "◈",
-  },
 ];
 
 export default function Home() {
@@ -249,39 +207,15 @@ export default function Home() {
 
           </div>
 
-          {/* Course Cards */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <CourseCatalog previewLimit={4} />
 
-            {courses.map((course) => (
-
-              <div
-                key={course.title}
-                className="group rounded-2xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur transition duration-300 hover:-translate-y-2 hover:border-purple-400/40 hover:bg-white/[0.06]"
-              >
-
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-cyan-400">
-                  {course.icon}
-                </div>
-
-                <h3 className="text-xl font-semibold">
-                  {course.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-gray-400">
-                  {course.description}
-                </p>
-
-                <Link
-                  href="/signup"
-                  className="mt-6 inline-block text-sm font-medium text-cyan-400 opacity-0 transition group-hover:opacity-100"
-                >
-                  Start Learning →
-                </Link>
-
-              </div>
-
-            ))}
-
+          <div className="mt-10 text-center">
+            <Link
+              href="/courses"
+              className="inline-flex rounded-full border border-white/20 bg-white/5 px-7 py-3 font-medium text-white transition hover:bg-white/10"
+            >
+              Browse all courses →
+            </Link>
           </div>
 
         </div>
