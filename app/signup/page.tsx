@@ -30,31 +30,46 @@ export default function SignUp() {
 
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
+    try {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+          },
         },
-      },
-    });
+      });
 
-    setLoading(false);
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
 
-    if (error) {
-      setMessage(error.message);
-      return;
+      setMessage(
+        "Account created successfully! Check your email to verify your account."
+      );
+      setFullName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+            ? error
+            : error &&
+                typeof error === "object" &&
+                "message" in error &&
+                typeof error.message === "string"
+              ? error.message
+              : String(error);
+
+      setMessage(message);
+    } finally {
+      setLoading(false);
     }
-
-    setMessage(
-      "Account created successfully! Check your email to verify your account."
-    );
-
-    setFullName("");
-    setEmail("");
-    setPassword("");
-    setConfirmPassword("");
   };
 
   return (
